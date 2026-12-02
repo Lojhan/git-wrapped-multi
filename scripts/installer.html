@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Combine your GitHub accounts and GitLab contribution calendars in one native Git Wrapped card. A free, self-contained bookmarklet.">
+<title>Install Multi Wrapped</title>
+<style>
+  PAPER_STYLES_HERE
+  body{margin:0;background:#070707;color:#242424;font:16px/1.5 system-ui,sans-serif;padding:clamp(.65rem,5vh,4rem) .65rem}
+  main{max-width:39rem;margin:auto;padding:clamp(1.2rem,6vw,3.2rem)}
+  h1{font-size:clamp(2.4rem,7vw,3.8rem);letter-spacing:-.06em;line-height:1.02;margin:.8rem 0 1rem}
+  p,li{color:#434343}li{margin:.7rem 0}ol{padding:1rem 0 0 1.45rem;border-top:1px solid #aaa}li::marker{font-weight:700}a{color:#232323}
+  .install{display:inline-block;margin:.65rem 0 .25rem;padding:.7rem 1.5rem;text-decoration:none;cursor:grab;box-shadow:0 2px 3px #0002}
+  details{margin-top:1rem;border-top:1px solid #bbb;padding-top:.8rem;font-size:.93rem}
+  summary{cursor:pointer;font-weight:600}textarea{height:4rem;margin-bottom:.5rem;word-break:break-all}
+  #hint{margin:0;font-size:.9rem}
+  footer{margin-top:1.45rem;font-size:.8rem;color:#555}footer a{color:inherit}
+</style>
+<main class="sheet">
+  <div class="folio"><i class="mark" aria-hidden="true"></i>Multi Wrapped / Bookmarklet</div>
+  <h1>One person.<br>One Wrapped.</h1>
+  <p>Combine the daily contributions from your accounts in Git Wrapped’s own recap. No extension, token, or hosted script.</p>
+  <ol>
+    <li>Show your bookmarks bar and <strong>drag this button onto it</strong>.<br>
+      <a id="bookmark" class="install" href="BOOKMARKLET_HERE">Multi Wrapped</a>
+      <p role="status" id="hint"></p>
+    </li>
+    <li>Open <a href="https://git-wrapped.com/" target="_blank" rel="noopener noreferrer">Git Wrapped</a> or your existing summary, then click the saved bookmark.</li>
+    <li>Enter GitHub usernames, primary first. For each GitLab.com account, choose <strong>Add GitLab account → Open calendar</strong> and paste the fresh date/count JSON. Click <strong>Open combined Wrapped</strong>.</li>
+  </ol>
+  <details><summary>Can’t drag the button? Copy the bookmark URL</summary>
+    <p>Create a bookmark named <strong>Multi Wrapped</strong> and paste this entire URL into its URL field (not the address bar).</p>
+    <textarea aria-label="Bookmark URL" id="url" readonly spellcheck="false"></textarea>
+    <button type="button" id="copy">Copy URL</button> <span id="copied" role="status"></span>
+  </details>
+  <details><summary>What gets combined?</summary>
+    <p>Daily counts add up; a shared active date is still one day. Git Wrapped calls these “commits,” but they’re provider-reported contributions. Stars add across GitHub accounts. The first GitHub account supplies the cover and languages. GitLab contributes calendar counts only.</p>
+    <p>This is a tab-local preview. Export an image rather than sharing the site URL; server-generated links and cards still describe just the primary GitHub account. Close the preview to return to the original.</p>
+  </details>
+  <footer><a href="https://github.com/Lojhan/git-wrapped-multi">Source on GitHub ↗</a></footer>
+</main>
+<script>
+  const bookmark = document.querySelector('#bookmark'), url = document.querySelector('#url');
+  url.value = bookmark.getAttribute('href');
+  bookmark.onclick = e => { e.preventDefault(); document.querySelector('#hint').textContent = 'Drag this link to the bookmarks bar, then use it on git-wrapped.com.'; };
+  document.querySelector('#copy').onclick = async () => {
+    const note = document.querySelector('#copied');
+    try { await navigator.clipboard.writeText(url.value); note.textContent = 'Copied.'; }
+    catch { url.focus(); url.select(); note.textContent = 'Selected. Press ⌘C or Ctrl+C to copy.'; }
+  };
+</script>
+</html>

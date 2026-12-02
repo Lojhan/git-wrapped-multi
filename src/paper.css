@@ -1,0 +1,27 @@
+*,*::before,*::after{box-sizing:border-box}
+.sheet{
+  --fold:clamp(2.6rem,9vw,4.5rem);
+  position:relative;isolation:isolate;color:#242424;color-scheme:light;
+  background:linear-gradient(145deg,#fff 3%,#f6f6f6 48%,#e3e3e3);
+  border-radius:1.35rem 0 1.35rem 1.35rem;
+  clip-path:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%);
+  box-shadow:inset 0 0 0 1px #ccc,inset 0 -4px 12px #0000000b;
+  overflow-wrap:anywhere
+}
+.sheet::after{content:"";position:absolute;top:0;right:0;width:var(--fold);height:var(--fold);
+  border-radius:0 0 0 .65rem;background:linear-gradient(45deg,#fff 12%,#f1f1f1 43%,#d8d8d8 50%,transparent 51%);
+  box-shadow:-4px 6px 10px #0002;pointer-events:none}
+.folio{display:flex;align-items:center;gap:.65rem;padding-right:var(--fold);color:#525252;
+  font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.mark{position:relative;display:inline-block;flex:none;overflow:hidden;width:2.35rem;height:1.75rem;
+  border:2px solid #aaa;border-radius:5px;background:radial-gradient(circle at 26% 31%,#aaa 0 10%,transparent 11%)}
+.mark::after{content:"";position:absolute;inset:0;background:#aaa;
+  clip-path:polygon(0 83%,18% 59%,32% 73%,63% 33%,100% 84%,100% 100%,0 100%)}
+button,input,textarea{font:inherit;color:inherit}
+button,.install{border:1px solid #888;border-radius:.45rem;background:#fafafa;padding:.45rem .8rem;cursor:pointer}
+button:hover{background:#e4e4e4}
+.install,button[type=submit]{background:#242424;color:white;border-color:#242424;font-weight:700}
+.install:hover,button[type=submit]:hover{background:#414141}
+textarea,input{display:block;width:100%;min-width:0;background:#fff;border:1px solid #888;border-radius:.4rem;padding:.5rem}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 2px white}
